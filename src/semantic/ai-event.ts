@@ -57,6 +57,8 @@ export type AiShowHideDetail =
  * @cssprop --ai-event-border-color - Event border color. Default: var(--ai-color-border)
  * @cssprop --ai-event-border-width - Event border width. Default: 0
  * @cssprop --ai-event-border-radius - Event border radius. Default: 0
+ * @cssprop --ai-event-radius - Event box radius. Default: var(--ai-event-border-radius, 0)
+ * @cssprop --ai-event-summary-radius - Summary and code-block radius. Default: var(--radius-sm, 5px)
  * @cssprop --ai-event-content-gap - Content gap. Default: var(--ai-space-sm)
  * @cssprop --ai-event-content-indent - Expanded content indentation. Default: clamp(20px, 7vw, 58px)
  * @cssprop --ai-event-rule-color - Divider rule color. Default: subtle muted text color
@@ -244,7 +246,7 @@ export class AiEvent extends LitElement {
         color-mix(in oklch, var(--text-muted, currentColor) 82%, var(--text, currentColor))
       );
       padding: 3px var(--spacing-md, var(--ai-space-md, 0.75rem)) 3px 4px;
-      border-radius: var(--radius-sm, 5px);
+      border-radius: var(--ai-event-summary-radius, var(--radius-sm, 5px));
       background: transparent;
       user-select: none;
       transition:
@@ -276,7 +278,7 @@ export class AiEvent extends LitElement {
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-      font-size: var(--font-size-caption, 0.75rem);
+      font-size: var(--ai-font-size-caption, var(--font-size-caption, 0.75rem));
       font-weight: var(--font-weight-semibold, 600);
       letter-spacing: var(--tracking-label, 0.04em);
       line-height: var(--line-height-tight, 1.1);
@@ -314,7 +316,7 @@ export class AiEvent extends LitElement {
         --ai-event-meta-color,
         var(--ai-event-meta, color-mix(in oklch, var(--text-muted, currentColor) 76%, transparent))
       );
-      font-size: var(--font-size-caption, 0.75rem);
+      font-size: var(--ai-font-size-caption, var(--font-size-caption, 0.75rem));
       line-height: var(--line-height-tight, 1.1);
       white-space: nowrap;
       overflow: hidden;
@@ -360,7 +362,7 @@ export class AiEvent extends LitElement {
         --ai-event-content-color,
         color-mix(in oklch, var(--text, currentColor) 82%, var(--text-muted, currentColor))
       );
-      font-size: var(--font-size-meta, 0.8125rem);
+      font-size: var(--ai-font-size-meta, var(--font-size-meta, 0.8125rem));
       line-height: var(--line-height-relaxed, 1.45);
     }
 
@@ -379,9 +381,9 @@ export class AiEvent extends LitElement {
     .content ::slotted(pre) {
       overflow-x: auto;
       padding: 8px 10px;
-      border-radius: var(--radius-sm, 5px);
+      border-radius: var(--ai-event-summary-radius, var(--radius-sm, 5px));
       background: color-mix(in oklch, var(--text, currentColor) 5%, transparent);
-      font-size: var(--font-size-caption, 0.75rem);
+      font-size: var(--ai-font-size-caption, var(--font-size-caption, 0.75rem));
       line-height: var(--line-height-snug, 1.25);
     }
 

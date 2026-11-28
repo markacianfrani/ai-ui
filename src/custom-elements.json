@@ -266,6 +266,14 @@
               "name": "--ai-event-border-radius"
             },
             {
+              "description": "Event box radius. Default: var(--ai-event-border-radius, 0)",
+              "name": "--ai-event-radius"
+            },
+            {
+              "description": "Summary and code-block radius. Default: var(--radius-sm, 5px)",
+              "name": "--ai-event-summary-radius"
+            },
+            {
               "description": "Content gap. Default: var(--ai-space-sm)",
               "name": "--ai-event-content-gap"
             },
@@ -2077,6 +2085,22 @@
             {
               "description": "Vertical rhythm between markdown blocks.",
               "name": "--ai-markdown-gap"
+            },
+            {
+              "description": "Heading 1 size. Default: var(--ai-font-size-title)",
+              "name": "--ai-markdown-h1-size"
+            },
+            {
+              "description": "Heading 2 size. Default: var(--ai-font-size-body)",
+              "name": "--ai-markdown-h2-size"
+            },
+            {
+              "description": "Heading 3 size. Default: var(--ai-font-size-ui)",
+              "name": "--ai-markdown-h3-size"
+            },
+            {
+              "description": "Code block radius. Default: var(--ai-radius, 8px)",
+              "name": "--ai-markdown-radius"
             }
           ],
           "slots": [

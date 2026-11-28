@@ -60,7 +60,7 @@ export class AiThinking extends LitElement {
         --ai-thinking-color,
         color-mix(in oklch, var(--text-muted, currentColor) 90%, transparent)
       );
-      font-size: var(--font-size-caption, 0.75rem);
+      font-size: var(--ai-font-size-caption, var(--font-size-caption, 0.75rem));
       line-height: var(--line-height-body, 1.5);
       white-space: pre-wrap;
       word-break: break-word;
@@ -76,7 +76,7 @@ export class AiThinking extends LitElement {
       gap: 6px;
       padding: 2px 4px;
       color: var(--ai-thinking-muted-color, var(--text-muted, var(--ai-color-text-muted, #888)));
-      font-size: var(--font-size-caption, 0.75rem);
+      font-size: var(--ai-font-size-caption, var(--font-size-caption, 0.75rem));
       line-height: var(--line-height-snug, 1.25);
       font-style: italic;
     }

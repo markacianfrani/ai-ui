@@ -37,6 +37,10 @@ type Block =
  * @cssprop --ai-markdown-border-color - Blockquote/table/pre border.
  * @cssprop --ai-markdown-heading-color - Heading color.
  * @cssprop --ai-markdown-gap - Vertical rhythm between markdown blocks.
+ * @cssprop --ai-markdown-h1-size - Heading 1 size. Default: var(--ai-font-size-title)
+ * @cssprop --ai-markdown-h2-size - Heading 2 size. Default: var(--ai-font-size-body)
+ * @cssprop --ai-markdown-h3-size - Heading 3 size. Default: var(--ai-font-size-ui)
+ * @cssprop --ai-markdown-radius - Code block radius. Default: var(--ai-radius, 8px)
  */
 @customElement("ai-markdown")
 export class AiMarkdown extends LitElement {
@@ -54,7 +58,7 @@ export class AiMarkdown extends LitElement {
       white-space: normal;
       word-break: normal;
       overflow-wrap: anywhere;
-      font-size: var(--font-size-body, var(--ai-font-size-body, 0.875rem));
+      font-size: var(--ai-font-size-body, var(--font-size-body, 0.875rem));
       line-height: var(--line-height-loose, var(--ai-line-height, 1.6));
     }
 
@@ -93,17 +97,26 @@ export class AiMarkdown extends LitElement {
     }
 
     h1 {
-      font-size: var(--font-size-title, 1.125rem);
+      font-size: var(
+        --ai-markdown-h1-size,
+        var(--ai-font-size-title, var(--font-size-title, 1.125rem))
+      );
       font-weight: var(--font-weight-bold, 700);
     }
 
     h2 {
-      font-size: var(--font-size-body, 1rem);
+      font-size: var(
+        --ai-markdown-h2-size,
+        var(--ai-font-size-body, var(--font-size-body, 1rem))
+      );
       font-weight: var(--font-weight-bold, 700);
     }
 
     h3 {
-      font-size: var(--font-size-ui, 0.875rem);
+      font-size: var(
+        --ai-markdown-h3-size,
+        var(--ai-font-size-ui, var(--font-size-ui, 0.875rem))
+      );
       font-weight: var(--font-weight-title, 600);
     }
 
@@ -169,7 +182,9 @@ export class AiMarkdown extends LitElement {
       -webkit-overflow-scrolling: touch;
       padding: calc(var(--spacing-sm, var(--ai-space-sm, 0.5rem)) + 2px)
         var(--spacing-md, var(--ai-space-md, 0.75rem));
-      border-radius: calc(var(--radius, var(--ai-radius, 8px)) + 2px);
+      border-radius: calc(
+        var(--ai-markdown-radius, var(--ai-radius, var(--radius, 8px))) + 2px
+      );
       background: var(
         --ai-markdown-code-background,
         var(--code-background-color, color-mix(in srgb, var(--text, currentColor) 5%, transparent))
@@ -260,7 +275,7 @@ export class AiMarkdown extends LitElement {
     :host([tone="system"]),
     :host([tone="tool"]) {
       color: var(--ai-markdown-color, var(--text-muted, var(--ai-color-text-muted, #888)));
-      font-size: var(--font-size-meta, var(--ai-font-size-meta, 0.8125rem));
+      font-size: var(--ai-font-size-meta, var(--font-size-meta, 0.8125rem));
     }
 
     .table-wrapper {

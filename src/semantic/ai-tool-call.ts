@@ -135,7 +135,7 @@ export class AiToolCall extends LitElement {
         var(--spacing-md, var(--ai-space-md, 0.75rem))
         var(--spacing-xs, var(--ai-space-xs, 0.25rem))
         var(--spacing-sm, var(--ai-space-sm, 0.5rem));
-      font-size: var(--font-size-meta, 0.8125rem);
+      font-size: var(--ai-font-size-meta, var(--font-size-meta, 0.8125rem));
       line-height: var(--line-height-snug, 1.25);
       background: var(
         --ai-tool-call-summary-background,
@@ -216,7 +216,7 @@ export class AiToolCall extends LitElement {
 
     .badge {
       flex-shrink: 0;
-      font-size: var(--font-size-caption, 0.75rem);
+      font-size: var(--ai-font-size-caption, var(--font-size-caption, 0.75rem));
       font-weight: var(--font-weight-semibold, 600);
       line-height: inherit;
       letter-spacing: var(--tracking-label, 0.04em);
@@ -254,8 +254,11 @@ export class AiToolCall extends LitElement {
     }
 
     .body {
-      padding: 1px 4px calc(var(--spacing-xs, 4px) + 1px)
-        calc(2 * var(--spacing-sm, var(--ai-space-sm, 0.5rem)) + var(--font-size-meta, 0.8125rem));
+      padding: 1px 4px calc(var(--spacing-xs, var(--ai-space-xs, 4px)) + 1px)
+        calc(
+          2 * var(--spacing-sm, var(--ai-space-sm, 0.5rem)) +
+            var(--ai-font-size-meta, var(--font-size-meta, 0.8125rem))
+        );
     }
 
     .body::before {
@@ -271,7 +274,10 @@ export class AiToolCall extends LitElement {
 
     .input-area {
       padding: var(--ai-space-xs, 2px) 4px var(--ai-space-xs, 2px)
-        calc(2 * var(--spacing-sm, var(--ai-space-sm, 0.5rem)) + var(--font-size-meta, 0.8125rem));
+        calc(
+          2 * var(--spacing-sm, var(--ai-space-sm, 0.5rem)) +
+            var(--ai-font-size-meta, var(--font-size-meta, 0.8125rem))
+        );
       background: var(--ai-tool-call-input-background, var(--input-background-color, transparent));
     }
 
