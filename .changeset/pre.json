@@ -8,6 +8,7 @@
     "ai-message-actor-slot-label",
     "align-event-chevron",
     "fix-tool-result-missing-return",
+    "public-type-tokens",
     "setup-release-pipeline"
   ]
 }
