@@ -85,31 +85,34 @@ export class AiMessage extends LitElement {
 
     ::slotted([slot="meta"]) {
       color: var(--ai-message-meta-color, var(--text-muted, var(--ai-color-text-muted, #888)));
-      font-size: var(--font-size-caption, var(--ai-font-size-caption, 0.75rem));
+      font-size: var(--ai-font-size-caption, var(--font-size-caption, 0.75rem));
       line-height: var(--line-height-tight, var(--ai-line-height-tight, 1.1));
     }
 
     .meta-fallback {
       color: var(--ai-message-meta-color, var(--text-muted, var(--ai-color-text-muted, #888)));
-      font-size: var(--font-size-caption, var(--ai-font-size-caption, 0.75rem));
+      font-size: var(--ai-font-size-caption, var(--font-size-caption, 0.75rem));
       line-height: var(--line-height-tight, var(--ai-line-height-tight, 1.1));
     }
 
     /* User bubble treatment. */
     :host([role="user"]) .message {
       align-items: flex-end;
-      gap: calc(var(--spacing-xs, 4px) / 2);
+      gap: calc(var(--spacing-xs, var(--ai-space-xs, 4px)) / 2);
     }
 
     :host([role="user"]) .content {
       width: auto;
       max-width: var(--ai-message-user-max-width, min(90%, 640px));
-      padding: var(--spacing-sm, 8px) var(--spacing-md, 12px);
+      padding: var(--spacing-sm, var(--ai-space-sm, 8px))
+        var(--spacing-md, var(--ai-space-md, 12px));
       background: var(--ai-message-user-background, var(--accent, Highlight));
       color: var(--ai-message-user-color, var(--text-on-accent, HighlightText));
       border-radius: var(
         --ai-message-radius,
-        var(--radius, 8px) var(--radius, 8px) 4px var(--radius, 8px)
+        var(--ai-radius, var(--radius, 8px))
+          var(--ai-radius, var(--radius, 8px)) 4px
+          var(--ai-radius, var(--radius, 8px))
       );
       box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
       overflow-wrap: anywhere;
@@ -129,15 +132,15 @@ export class AiMessage extends LitElement {
     :host([role="assistant"]) .header {
       display: inline-flex;
       align-items: center;
-      gap: var(--spacing-sm, 8px);
-      padding-left: calc(var(--spacing-md, 12px) + 2px);
+      gap: var(--spacing-sm, var(--ai-space-sm, 8px));
+      padding-left: calc(var(--spacing-md, var(--ai-space-md, 12px)) + 2px);
       line-height: var(--line-height-tight, 1.1);
     }
 
     .actor-label,
     ::slotted([slot="actor"]) {
       color: var(--ai-message-assistant-label-color, var(--text-muted, #888));
-      font-size: var(--font-size-caption, 0.75rem);
+      font-size: var(--ai-font-size-caption, var(--font-size-caption, 0.75rem));
       font-weight: var(--font-weight-bold, 700);
       letter-spacing: var(--tracking-overline, 0.08em);
       line-height: var(--line-height-tight, 1.1);
@@ -150,7 +153,7 @@ export class AiMessage extends LitElement {
       width: 100%;
       max-width: 100%;
       min-width: 0;
-      padding-left: calc(var(--spacing-md, 12px) + 2px);
+      padding-left: calc(var(--spacing-md, var(--ai-space-md, 12px)) + 2px);
       border-left: 1px solid var(--ai-message-assistant-rail-color, rgba(255, 255, 255, 0.08));
       background: transparent;
       color: var(--ai-message-color, var(--text, inherit));
@@ -168,13 +171,13 @@ export class AiMessage extends LitElement {
 
     :host([role="system"]) .content {
       color: color-mix(in oklch, var(--text-muted, currentColor) 92%, transparent);
-      font-size: var(--font-size-meta, 0.8125rem);
+      font-size: var(--ai-font-size-meta, var(--font-size-meta, 0.8125rem));
     }
 
     @media (max-width: 420px) {
       :host([role="assistant"]) .header,
       :host([role="assistant"]) .content {
-        padding-left: calc(var(--spacing-sm, 8px) + 2px);
+        padding-left: calc(var(--spacing-sm, var(--ai-space-sm, 8px)) + 2px);
       }
     }
   `;

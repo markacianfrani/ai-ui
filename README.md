@@ -86,9 +86,18 @@ in source):
 
   /* Typography */
   --ai-font-family-mono: ui-monospace, monospace;
+  --ai-font-size-xs: 0.75rem;
   --ai-font-size-caption: 0.75rem;
   --ai-font-size-meta: 0.8125rem;
   --ai-font-size-body: 0.875rem;
+  --ai-font-size-ui: 0.875rem;
+  --ai-font-size-title: 1.125rem;
+
+  /* Markdown roles */
+  --ai-markdown-h1-size: 1.125rem;
+  --ai-markdown-h2-size: 1rem;
+  --ai-markdown-h3-size: 0.875rem;
+  --ai-markdown-radius: 8px;
 }
 ```
 
@@ -96,6 +105,18 @@ Each component also exposes component-local tokens (e.g.
 `--ai-message-user-background`, `--ai-tool-call-border-color`,
 `--ai-markdown-link-color`) for fine-grained control. See each component's
 `@cssprop` docs in source.
+
+### Token precedence
+
+Public `--ai-*` tokens win over the legacy component-local aliases:
+`--ai-font-size-*` beats `--font-size-*`, and `--ai-radius` /
+`--ai-markdown-radius` beat the generic `--radius`. The legacy names remain as
+fallbacks, so existing overrides keep working.
+
+Spacing is the exception: a scoped `--spacing-*` override still wins over
+`--ai-space-*`, because it is the per-instance density control. Use
+`--ai-space-*` for app-wide theming and `--spacing-*` only when one component
+needs a local adjustment.
 
 ## Framework notes
 

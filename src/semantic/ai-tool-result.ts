@@ -155,7 +155,10 @@ export class AiToolResult extends LitElement {
       align-items: center;
       gap: var(--ai-space-xs, 4px);
       color: var(--ai-tool-result-meta-color, var(--text-muted, var(--ai-color-text-muted, #888)));
-      font-size: var(--font-size-caption, var(--ai-font-size-xs, 0.75rem));
+      font-size: var(
+        --ai-font-size-caption,
+        var(--font-size-caption, var(--ai-font-size-xs, 0.75rem))
+      );
     }
 
     .content {
@@ -176,7 +179,7 @@ export class AiToolResult extends LitElement {
         color-mix(in oklch, var(--text, currentColor) 82%, var(--text-muted, currentColor))
       );
       font-family: var(--ai-tool-result-code-font, var(--font-family-mono, monospace));
-      font-size: var(--font-size-caption, 0.75rem);
+      font-size: var(--ai-font-size-caption, var(--font-size-caption, 0.75rem));
       line-height: var(--line-height-body, 1.5);
       white-space: pre-wrap;
       word-break: break-word;
